@@ -14,6 +14,13 @@ const AAR := "res://addons/android_tester_feedback/bin/AndroidTesterFeedback.%s.
 const PLUGIN_CLASS := "io.github.youaoi.androidtesterfeedback.AndroidTesterFeedbackPlugin"
 ## Keep in step with the -api version in the Android library's build.gradle.
 const FIREBASE_SDK := "com.google.firebase:firebase-appdistribution:16.0.0-beta21"
+## The SDK asks for these only for its self-update feature. The value is the export option that a game
+## uses to ask for the same permission itself, or "" when Godot only offers the custom permissions.
+const SDK_PERMISSIONS := {
+	"android.permission.REQUEST_INSTALL_PACKAGES": "",
+	"android.permission.READ_EXTERNAL_STORAGE": "permissions/read_external_storage",
+	"android.permission.WRITE_EXTERNAL_STORAGE": "permissions/write_external_storage",
+}
 const VALUES_FILE := "res://android/build/res/values/android_tester_feedback.xml"
 
 
@@ -63,7 +70,8 @@ func _export_begin(features: PackedStringArray, is_debug: bool, _path: String, _
 		path = str(get_option(OPTION_CONFIG))
 	if path.is_empty():
 		return  # The project may provide the Firebase values itself.
-	var package := str(get_option("package/unique_name"))
+	var project_name := str(get_export_preset().get_project_setting("application/config/name"))
+	var package := resolve_package(str(get_option("package/unique_name")), project_name)
 	var xml := values_xml(FileAccess.get_file_as_string(path), package)
 	if xml.is_empty():
 		push_error("Tester Feedback for Android: no Android client for package '%s' in google-services.json." % package)
@@ -85,6 +93,38 @@ func _export_end() -> void:
 static func _remove_values() -> void:
 	if FileAccess.file_exists(VALUES_FILE) and DirAccess.remove_absolute(VALUES_FILE) != OK:
 		push_error("Tester Feedback for Android: could not remove %s. Delete it before a store build." % VALUES_FILE)
+
+
+## Replaces "$genname" (part of the default package name) the way Godot's Android export does.
+static func resolve_package(package: String, project_name: String) -> String:
+	var generated := ""
+	for c in project_name.to_lower():
+		if c in "abcdefghijklmnopqrstuvwxyz_" or (c in "0123456789" and not generated.is_empty()):
+			generated += c
+	return package.replace("$genname", generated if not generated.is_empty() else "noname")
+
+
+## Manifest lines that remove the SDK's permissions, except those in [param wanted].
+static func removed_permissions(wanted: PackedStringArray) -> String:
+	var xml := ""
+	for permission: String in SDK_PERMISSIONS:
+		if permission not in wanted:
+			xml += '<uses-permission android:name="%s" tools:node="remove" />' % permission
+	return xml
+
+
+## The permissions of SDK_PERMISSIONS that the export preset asks for.
+func _wanted_permissions() -> PackedStringArray:
+	var wanted := PackedStringArray()
+	var custom: Variant = get_option("permissions/custom_permissions")
+	if custom is PackedStringArray:
+		for permission: String in custom:
+			wanted.append(permission.strip_edges())
+	for permission: String in SDK_PERMISSIONS:
+		var option: String = SDK_PERMISSIONS[permission]
+		if not option.is_empty() and get_option(option) == true:
+			wanted.append(permission)
+	return wanted
 
 
 ## The Android string resources Firebase reads at startup, or "" when the package is not in the file.
@@ -134,9 +174,6 @@ func _get_android_manifest_application_element_contents(_platform: EditorExportP
 func _get_android_manifest_element_contents(_platform: EditorExportPlatform, _debug: bool) -> String:
 	if not _is_enabled():
 		return ""
-	# The SDK also asks for permissions that only its self-update feature needs. Remove them.
 	return '<uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />' \
 		+ '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />' \
-		+ '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />' \
-		+ '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />' \
-		+ '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />'
+		+ removed_permissions(_wanted_permissions())

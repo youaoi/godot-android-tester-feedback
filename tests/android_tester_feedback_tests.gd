@@ -60,6 +60,10 @@ func _test_export() -> void:
 	_ok(xml.contains(">1:12:android:ab<") and xml.contains(">k<") and xml.contains(">12<") and not xml.contains("other"), "パッケージに合う値だけを書く")
 	_ok(xml.contains("p&amp;1"), "XML の特殊文字を逃がす")
 	_ok(Export.values_xml(json, "a.b.d") == "" and Export.values_xml("", "a.b.c") == "" and Export.values_xml("[]", "a.b.c") == "", "合わない・空・形が違うときは空")
+	_ok(Export.resolve_package("com.example.$genname", "2 My Game_3!") == "com.example.mygame_3" and Export.resolve_package("com.example.$genname", "あ") == "com.example.noname" and Export.resolve_package("a.b.c", "x") == "a.b.c", "the default package name is resolved like Godot does")
+	_ok(Export.removed_permissions([]).count("tools:node=\"remove\"") == 3, "the SDK's extra permissions are removed")
+	var kept := Export.removed_permissions(["android.permission.READ_EXTERNAL_STORAGE"])
+	_ok(kept.count("tools:node=\"remove\"") == 2 and not kept.contains("READ_EXTERNAL_STORAGE"), "a permission that the game asks for stays")
 	var gradle := "res://android_plugin/androidtesterfeedback/build.gradle"
 	if FileAccess.file_exists(gradle):
 		_ok(FileAccess.get_file_as_string(gradle).contains(Export.FIREBASE_SDK.get_slice(":", 2)), "SDK と API の版がそろう")
@@ -101,6 +105,11 @@ func _test_node() -> void:
 	var closed: Array = []
 	node.closed.connect(func(sent: bool) -> void: closed.append(sent))
 	_ok(fake.calls == ["start"] and node.can_detect_screenshots(), "起動時に検知を始める")
+	node.detect_screenshots = false
+	node.detect_screenshots = false
+	node.detect_screenshots = true
+	_ok(fake.calls == ["start", "stop", "start"], "detection follows the property at run time")
+	fake.calls = ["start"]
 	var image := Image.create(3000, 1500, false, Image.FORMAT_RGB8)
 	node.open_with_image(image)
 	_ok(node.is_open() and paused, "開いている間は止める（設定したとき）")

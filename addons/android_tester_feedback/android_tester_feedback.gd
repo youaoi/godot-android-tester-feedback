@@ -33,7 +33,13 @@ const IMAGE_DIR := "user://android_tester_feedback"
 const MAX_IMAGE_SIDE := 1920
 
 ## Open the drawing screen when the tester takes a screenshot (Android 14 or later).
-@export var detect_screenshots := true
+@export var detect_screenshots := true:
+	set(value):
+		if value == detect_screenshots:
+			return
+		detect_screenshots = value
+		if _connected != null:
+			_connected.call("start_capture_detection" if value else "stop_capture_detection")
 ## Also keep a feedback notification while the game runs. Android 13 or later asks the tester for
 ## the notification permission first. Tapping it uses Firebase's own screenshot, without drawing.
 @export var show_notification := false
