@@ -1,3 +1,5 @@
+<img src="icon.svg" width="96" alt="">
+
 # Tester Feedback for Android
 
 English | [日本語](README.ja.md)
