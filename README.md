@@ -1,5 +1,7 @@
 # Tester Feedback for Android
 
+English | [日本語](README.ja.md)
+
 A Godot 4.7 add-on: Android testers take a screenshot, draw on it and send it to you through Firebase App Distribution.
 How to use it in your game: [the add-on's README](addons/android_tester_feedback/README.md).
 
@@ -30,3 +32,4 @@ JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/sdk scripts/build_library.sh   # 
 ```
 
 MIT license. This is an unofficial add-on, not made or endorsed by Google or the Godot Foundation.
+Android and Firebase are trademarks of Google LLC.

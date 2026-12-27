@@ -1,5 +1,7 @@
 # Tester Feedback for Android
 
+English | [日本語](README.ja.md)
+
 Let Android testers take a screenshot, draw on it, and send it to you through
 [Firebase App Distribution](https://firebase.google.com/docs/app-distribution/collect-feedback-from-testers).
 
@@ -43,6 +45,7 @@ In scripts and CI, the environment variables `ANDROID_TESTER_FEEDBACK` (`1` is o
 `ANDROID_TESTER_FEEDBACK_GOOGLE_SERVICES_JSON` (a path) override the preset.
 
 **Keep the option off for store builds.** The SDK contains self-update code, which Google Play does not allow.
+The add-on removes the SDK's install and storage permissions, unless your export preset asks for them.
 When the option is off, the add-on puts no library, permission or Firebase value in the build.
 The values from `google-services.json` are written to `android/build` during the export and removed after it.
 An export cannot be stopped by an add-on: check the log for errors, and check `status()` in the build.
@@ -60,6 +63,8 @@ Leave the file option empty if your project already provides the Firebase string
 | `can_detect_screenshots()` | Whether this device reports screenshots. |
 | `opened`, `closed(submitted)`, `failed(reason)`, `notification_result(result)` | Signals. |
 
+`closed(true)` means that the image went to Firebase's form, not that the report was sent.
+
 Properties: `detect_screenshots`, `show_notification`, `form_notice`, `pause_while_open`.
 Texts, colors, the theme and the notice above the comment field are properties of the node.
 Android does not give the screenshot to the app, so the add-on captures the game's own image.
@@ -72,3 +77,4 @@ The last image stays in the app's private storage until the next report or the n
 ## License
 
 MIT. See `LICENSE.md`. The Firebase SDK is downloaded by Gradle and has its own license.
+Android and Firebase are trademarks of Google LLC.

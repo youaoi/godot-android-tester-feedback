@@ -1,6 +1,6 @@
 extends SceneTree
-## 独立アドオン addons/android_tester_feedback の検査（アプリの部品に依存しない。空のプロジェクトでも動く）
-## 実行: godot --headless --path . --script tests/android_tester_feedback_tests.gd
+## Checks for addons/android_tester_feedback. They need no device and no other part of a project.
+## Run: godot --headless --path . --script tests/android_tester_feedback_tests.gd
 
 const Feedback := preload("res://addons/android_tester_feedback/android_tester_feedback.gd")
 const Export := preload("res://addons/android_tester_feedback/export_plugin.gd")
@@ -37,18 +37,18 @@ func _initialize() -> void:
 func _run() -> void:
 	_test_export()
 	await _test_node()
-	print("android_tester_feedback_tests: %d 件・失敗 %d" % [_count, _fails])
+	print("android_tester_feedback_tests: %d checks, %d failed" % [_count, _fails])
 	quit(1 if _fails > 0 else 0)
 
 
 func _test_export() -> void:
-	_ok(Export.resolve_enabled(false, "", true) and not Export.resolve_enabled(false, "", false), "環境変数なしはプリセットに従う")
-	_ok(not Export.resolve_enabled(true, "0", true) and Export.resolve_enabled(true, "1", false), "環境変数が優先")
-	_ok(not Export.resolve_enabled(true, "false", true) and not Export.resolve_enabled(true, " 1 ", true) and not Export.resolve_enabled(true, "", true), "1 以外の指定は、混ざらない側（オフ）に倒す")
+	_ok(Export.resolve_enabled(false, "", true) and not Export.resolve_enabled(false, "", false), "without the environment variable, the preset decides")
+	_ok(not Export.resolve_enabled(true, "0", true) and Export.resolve_enabled(true, "1", false), "the environment variable wins")
+	_ok(not Export.resolve_enabled(true, "false", true) and not Export.resolve_enabled(true, " 1 ", true) and not Export.resolve_enabled(true, "", true), "any value other than 1 is off")
 	var screen := Transform2D(0.0, Vector2(2, 2), 0.0, Vector2(100, 0))
 	var full := Rect2(0, 0, 400, 200)
-	_ok(Feedback.Annotator.to_canvas(Rect2(120, 0, 780, 400), screen, full) == Rect2(10, 0, 390, 200), "安全な範囲: 左右に黒帯がある画面でもずれない")
-	_ok(Feedback.Annotator.to_canvas(Rect2(), screen, full) == full, "安全な範囲が取れないときは全体")
+	_ok(Feedback.Annotator.to_canvas(Rect2(120, 0, 780, 400), screen, full) == Rect2(10, 0, 390, 200), "safe area: correct on a screen with black bars")
+	_ok(Feedback.Annotator.to_canvas(Rect2(), screen, full) == full, "safe area: the whole screen when it is unknown")
 	var json := JSON.stringify({
 		"project_info": {"project_id": "p&1", "project_number": "12"},
 		"client": [
@@ -57,16 +57,16 @@ func _test_export() -> void:
 		],
 	})
 	var xml := Export.values_xml(json, "a.b.c")
-	_ok(xml.contains(">1:12:android:ab<") and xml.contains(">k<") and xml.contains(">12<") and not xml.contains("other"), "パッケージに合う値だけを書く")
-	_ok(xml.contains("p&amp;1"), "XML の特殊文字を逃がす")
-	_ok(Export.values_xml(json, "a.b.d") == "" and Export.values_xml("", "a.b.c") == "" and Export.values_xml("[]", "a.b.c") == "", "合わない・空・形が違うときは空")
+	_ok(xml.contains(">1:12:android:ab<") and xml.contains(">k<") and xml.contains(">12<") and not xml.contains("other"), "only the values of the matching package are written")
+	_ok(xml.contains("p&amp;1"), "XML special characters are escaped")
+	_ok(Export.values_xml(json, "a.b.d") == "" and Export.values_xml("", "a.b.c") == "" and Export.values_xml("[]", "a.b.c") == "", "no match, no text or another shape gives nothing")
 	_ok(Export.resolve_package("com.example.$genname", "2 My Game_3!") == "com.example.mygame_3" and Export.resolve_package("com.example.$genname", "あ") == "com.example.noname" and Export.resolve_package("a.b.c", "x") == "a.b.c", "the default package name is resolved like Godot does")
 	_ok(Export.removed_permissions([]).count("tools:node=\"remove\"") == 3, "the SDK's extra permissions are removed")
 	var kept := Export.removed_permissions(["android.permission.READ_EXTERNAL_STORAGE"])
 	_ok(kept.count("tools:node=\"remove\"") == 2 and not kept.contains("READ_EXTERNAL_STORAGE"), "a permission that the game asks for stays")
 	var gradle := "res://android_plugin/androidtesterfeedback/build.gradle"
 	if FileAccess.file_exists(gradle):
-		_ok(FileAccess.get_file_as_string(gradle).contains(Export.FIREBASE_SDK.get_slice(":", 2)), "SDK と API の版がそろう")
+		_ok(FileAccess.get_file_as_string(gradle).contains(Export.FIREBASE_SDK.get_slice(":", 2)), "the SDK and API versions match")
 
 
 func _test_node() -> void:
@@ -74,8 +74,8 @@ func _test_node() -> void:
 	root.add_child(plain)
 	var reasons: Array = []
 	plain.failed.connect(func(r: String) -> void: reasons.append(r))
-	_ok(not await plain.open() and reasons == ["unsupported_platform"] and not plain.is_available(), "Android 以外では理由を返して何もしない")
-	_ok(not plain.open_with_image(Image.create(8, 8, false, Image.FORMAT_RGB8)) and not plain.is_open() and reasons.size() == 2, "送れないときは、画像を渡しても描く画面を開かない")
+	_ok(not await plain.open() and reasons == ["unsupported_platform"] and not plain.is_available(), "outside Android it gives the reason and does nothing")
+	_ok(not plain.open_with_image(Image.create(8, 8, false, Image.FORMAT_RGB8)) and not plain.is_open() and reasons.size() == 2, "when feedback cannot be sent, an image does not open the drawing screen")
 	plain.free()
 
 	var bad := FakePlugin.new()
@@ -83,7 +83,7 @@ func _test_node() -> void:
 	var off := Feedback.new()
 	off.plugin_override = bad
 	root.add_child(off)
-	_ok(off.status() == "firebase_not_configured" and bad.calls.is_empty(), "設定なしでは検知を始めない")
+	_ok(off.status() == "firebase_not_configured" and bad.calls.is_empty(), "without Firebase values, detection does not start")
 	off.free()
 
 	var with_note := Feedback.new()
@@ -94,7 +94,7 @@ func _test_node() -> void:
 	var results: Array = []
 	with_note.notification_result.connect(func(r: String) -> void: results.append(r))
 	note_plugin.notification_result.emit("permission_denied")
-	_ok(note_plugin.calls == ["start", ["notify", with_note.form_notice]] and results == ["permission_denied"], "通知: 起動時に許可と表示を頼み、結果を伝える")
+	_ok(note_plugin.calls == ["start", ["notify", with_note.form_notice]] and results == ["permission_denied"], "the notification is requested at the start and its result is reported")
 	with_note.free()
 
 	var fake := FakePlugin.new()
@@ -104,7 +104,7 @@ func _test_node() -> void:
 	root.add_child(node)
 	var closed: Array = []
 	node.closed.connect(func(sent: bool) -> void: closed.append(sent))
-	_ok(fake.calls == ["start"] and node.can_detect_screenshots(), "起動時に検知を始める")
+	_ok(fake.calls == ["start"] and node.can_detect_screenshots(), "detection starts with the node")
 	node.detect_screenshots = false
 	node.detect_screenshots = false
 	node.detect_screenshots = true
@@ -112,19 +112,19 @@ func _test_node() -> void:
 	fake.calls = ["start"]
 	var image := Image.create(3000, 1500, false, Image.FORMAT_RGB8)
 	node.open_with_image(image)
-	_ok(node.is_open() and paused, "開いている間は止める（設定したとき）")
+	_ok(node.is_open() and paused, "the tree pauses while the screen is open, when set")
 	node.open_with_image(image)
-	_ok(node.get_child_count() == 1, "二重に開かない")
-	_ok(image.get_width() == 3000, "渡された画像は変えない")
+	_ok(node.get_child_count() == 1, "it does not open twice")
+	_ok(image.get_width() == 3000, "the caller's image is not changed")
 	node.cancel()
 	await process_frame
-	_ok(not node.is_open() and not paused and closed == [false] and fake.calls.size() == 1, "やめると送らずに閉じる")
+	_ok(not node.is_open() and not paused and closed == [false] and fake.calls.size() == 1, "Cancel closes without sending")
 
 	node.open_with_image(Image.create(3000, 1500, false, Image.FORMAT_RGB8))
 	await process_frame
 	var area: Control = node.find_child("DrawArea", true, false)
 	var undo: Button = node.find_child("Undo", true, false)
-	_ok(undo.disabled, "描く前は「戻す」を押せない")
+	_ok(undo.disabled, "Undo is disabled before drawing")
 	for step: Array in [[true, 0.25], [false, 0.25]]:
 		var press := InputEventMouseButton.new()
 		press.button_index = MOUSE_BUTTON_LEFT
@@ -136,25 +136,25 @@ func _test_node() -> void:
 			move.position = area.size * 2.0
 			area._gui_input(move)
 	var stroke: PackedVector2Array = area.strokes[0]
-	_ok(stroke[0].is_equal_approx(Vector2(480, 240)) and stroke[1].is_equal_approx(Vector2(1920, 960)), "画像の座標で持ち、はみ出しは縁で止める")
-	_ok(not undo.disabled, "描いたら「戻す」を押せる")
+	_ok(stroke[0].is_equal_approx(Vector2(480, 240)) and stroke[1].is_equal_approx(Vector2(1920, 960)), "strokes use image coordinates and stop at the edge")
+	_ok(not undo.disabled, "Undo is enabled after drawing")
 	undo.pressed.emit()
-	_ok(area.strokes.is_empty() and undo.disabled, "「戻す」で消える")
+	_ok(area.strokes.is_empty() and undo.disabled, "Undo removes the stroke")
 	(node.find_child("Next", true, false) as Button).pressed.emit()
 	await process_frame
 	var sent: Variant = fake.calls[-1]
-	_ok(sent is Array and closed[-1] == true and not node.is_open(), "描かなくても送れる")
+	_ok(sent is Array and closed[-1] == true and not node.is_open(), "an image without strokes can be sent")
 	if sent is Array:
 		var saved := Image.load_from_file(sent[0])
-		_ok(str(sent[0]).is_absolute_path() and not str(sent[0]).begins_with("user://") and saved != null and saved.get_size() == Vector2i(1920, 960), "絶対パスの画像を縮めて渡す")
-	# 描いてから「次へ」→ 画像ができる直前に「やめる」
+		_ok(str(sent[0]).is_absolute_path() and not str(sent[0]).begins_with("user://") and saved != null and saved.get_size() == Vector2i(1920, 960), "a scaled image is passed with an absolute path")
+	# Draw, press Next, then cancel just before the image is ready.
 	fake.calls.clear()
 	closed.clear()
 	node.open_with_image(Image.create(64, 32, false, Image.FORMAT_RGB8))
 	await process_frame
 	var again: Control = node.find_child("DrawArea", true, false)
 	again.strokes.append(PackedVector2Array([Vector2(1, 1), Vector2(9, 9)]))
-	# 先につないでおくと、2 フレーム目で、画像を渡す処理より前に呼ばれる
+	# Connected first, so on the second frame it runs before the image is passed on.
 	var frames := [0]
 	var cancel_on_second := func() -> void:
 		frames[0] += 1
@@ -164,43 +164,43 @@ func _test_node() -> void:
 	(node.find_child("Next", true, false) as Button).pressed.emit()
 	for i in 4: await process_frame
 	process_frame.disconnect(cancel_on_second)
-	_ok(fake.calls.is_empty() and closed == [false], "「次へ」の直後にやめたら送らない")
+	_ok(fake.calls.is_empty() and closed == [false], "nothing is sent after a cancel right after Next")
 
 	var failures: Array = []
 	node.failed.connect(func(r: String) -> void: failures.append(r))
 	fake.feedback_failed.emit()
-	_ok(failures == ["start_failed"], "フォームを開けなかったことを伝える")
+	_ok(failures == ["start_failed"], "a form that did not open is reported")
 	fake.calls.clear()
-	_ok(not node.open_with_image(null) and not node.open_with_image(Image.new()) and failures.slice(1) == ["capture_failed", "capture_failed"], "空の画像は断る")
+	_ok(not node.open_with_image(null) and not node.open_with_image(Image.new()) and failures.slice(1) == ["capture_failed", "capture_failed"], "an empty image is refused")
 	closed.clear()
 	node.open_with_image(Image.create(8, 8, false, Image.FORMAT_RGB8))
 	root.remove_child(node)
-	_ok(closed == [false] and not paused, "開いたまま外しても、閉じたことを伝えて再開する")
-	_ok(not await node.open() and failures[-1] == "capture_failed", "木の外では開かない")
-	_ok(fake.calls == ["stop"] and fake.screenshot_detected.get_connections().is_empty(), "外すと検知を止め、合図も切る")
+	_ok(closed == [false] and not paused, "removing the node while open reports the close and unpauses")
+	_ok(not await node.open() and failures[-1] == "capture_failed", "it does not open outside the tree")
+	_ok(fake.calls == ["stop"] and fake.screenshot_detected.get_connections().is_empty(), "removing the node stops detection and disconnects")
 	root.add_child(node)
-	_ok(fake.calls == ["stop", "start"] and fake.screenshot_detected.get_connections().size() == 1, "戻すと検知を 1 回だけ始める")
+	_ok(fake.calls == ["stop", "start"] and fake.screenshot_detected.get_connections().size() == 1, "adding the node back starts detection once")
 	node.open()
-	_ok(not node.open_with_image(Image.create(8, 8, false, Image.FORMAT_RGB8)), "撮る途中に別の画像で開かない")
+	_ok(not node.open_with_image(Image.create(8, 8, false, Image.FORMAT_RGB8)), "another image does not open during a capture")
 	root.remove_child(node)
 	await process_frame
 	await process_frame
 	await process_frame
-	_ok(not node._busy and not node.is_open(), "撮る途中で外しても固まらない")
+	_ok(not node._busy and not node.is_open(), "removing the node during a capture does not block it")
 
-	# 実機では、同じ名前の Java 側の部品がクラスを隠し、.new() が失敗する（0.18.0 で起きた）
+	# On a device, a Java plugin with the same name hides the class and .new() fails.
 	var classes := ProjectSettings.get_global_class_list().map(func(c: Dictionary) -> String: return c["class"])
-	_ok("AndroidTesterFeedback" in classes and Feedback.SINGLETON not in classes, "Java 側の部品の名前が、クラス名と重ならない")
-	_ok(FileAccess.get_file_as_string("res://addons/android_tester_feedback/export_plugin.gd").contains("plugin.v2.%s\"" % Feedback.SINGLETON), "書き出しの宣言と名前がそろう")
+	_ok("AndroidTesterFeedback" in classes and Feedback.SINGLETON not in classes, "the Java plugin's name differs from every class name")
+	_ok(FileAccess.get_file_as_string("res://addons/android_tester_feedback/export_plugin.gd").contains("plugin.v2.%s\"" % Feedback.SINGLETON), "the export declares the same plugin name")
 	var java := "res://android_plugin/androidtesterfeedback/src/main/java/io/github/youaoi/androidtesterfeedback/AndroidTesterFeedbackPlugin.java"
 	if FileAccess.file_exists(java):
-		_ok(FileAccess.get_file_as_string(java).contains("return \"%s\";" % Feedback.SINGLETON), "Java の getPluginName と名前がそろう")
+		_ok(FileAccess.get_file_as_string(java).contains("return \"%s\";" % Feedback.SINGLETON), "getPluginName in Java returns the same name")
 
 	DirAccess.make_dir_recursive_absolute(Feedback.IMAGE_DIR)
 	var stale := Feedback.IMAGE_DIR.path_join("old.png")
 	FileAccess.open(stale, FileAccess.WRITE).store_string("x")
 	var fresh := Feedback.new()
 	root.add_child(fresh)
-	_ok(not FileAccess.file_exists(stale), "前回の画像は起動時に消す")
+	_ok(not FileAccess.file_exists(stale), "the previous image is removed at the start")
 	fresh.free()
 	node.free()
