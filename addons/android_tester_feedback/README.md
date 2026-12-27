@@ -1,4 +1,4 @@
-# Firebase Tester Feedback
+# Tester Feedback for Android
 
 Let Android testers take a screenshot, draw on it, and send it to you through
 [Firebase App Distribution](https://firebase.google.com/docs/app-distribution/collect-feedback-from-testers).
@@ -24,9 +24,9 @@ This is an unofficial add-on. It is not made or endorsed by Google or the Godot 
 
 ## Set up
 
-1. Copy `addons/firebase_tester_feedback` to your project and enable the plugin.
-2. In the Android export preset for testers, turn on `firebase_tester_feedback/enabled` and select your `google-services.json`. Do not commit that file to a public repository.
-3. Add a `FirebaseTesterFeedback` node to a scene that stays loaded.
+1. Copy `addons/android_tester_feedback` to your project and enable the plugin.
+2. In the Android export preset for testers, turn on `android_tester_feedback/enabled` and select your `google-services.json`. Do not commit that file to a public repository.
+3. Add an `AndroidTesterFeedback` node to a scene that stays loaded.
 4. Add a button for devices that cannot detect screenshots:
 
 ```gdscript
@@ -39,8 +39,8 @@ Set `show_notification` to also offer Firebase's feedback notification. Android 
 notification permission when the game starts. After two refusals Android does not ask again; the tester has to
 turn notifications on in the system settings. `notification_result` tells you the outcome.
 
-In scripts and CI, the environment variables `FIREBASE_TESTER_FEEDBACK` (`1` is on, any other value, even an empty one, is off) and
-`FIREBASE_TESTER_FEEDBACK_GOOGLE_SERVICES_JSON` (a path) override the preset.
+In scripts and CI, the environment variables `ANDROID_TESTER_FEEDBACK` (`1` is on, any other value, even an empty one, is off) and
+`ANDROID_TESTER_FEEDBACK_GOOGLE_SERVICES_JSON` (a path) override the preset.
 
 **Keep the option off for store builds.** The SDK contains self-update code, which Google Play does not allow.
 When the option is off, the add-on puts no library, permission or Firebase value in the build.

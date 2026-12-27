@@ -1,7 +1,7 @@
 extends Control
 ## Demo: something to draw on, a button for devices that cannot detect screenshots, and a log.
 
-@onready var _feedback: FirebaseTesterFeedback = $Feedback
+@onready var _feedback: AndroidTesterFeedback = $Feedback
 @onready var _status: Label = %Status
 @onready var _log: Label = %Log
 @onready var _send: Button = %Send

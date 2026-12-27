@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://demo/main.gd" id="1"]
-[ext_resource type="Script" path="res://addons/firebase_tester_feedback/firebase_tester_feedback.gd" id="2"]
+[ext_resource type="Script" path="res://addons/android_tester_feedback/android_tester_feedback.gd" id="2"]
 
 [node name="Main" type="Control"]
 layout_mode = 3

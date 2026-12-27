@@ -1,4 +1,4 @@
-package io.godot.firebasetesterfeedback;
+package io.github.youaoi.androidtesterfeedback;
 
 import android.Manifest;
 import android.app.Activity;
@@ -28,8 +28,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /** Reports screenshots to Godot and opens Firebase App Distribution's feedback form. */
-public class FirebaseTesterFeedbackPlugin extends GodotPlugin {
-    private static final String TAG = "FirebaseTesterFeedback";
+public class AndroidTesterFeedbackPlugin extends GodotPlugin {
+    private static final String TAG = "AndroidTesterFeedback";
     private static final SignalInfo SCREENSHOT_DETECTED = new SignalInfo("screenshot_detected");
     private static final SignalInfo NOTIFICATION_RESULT = new SignalInfo("notification_result", String.class);
     private static final SignalInfo FEEDBACK_FAILED = new SignalInfo("feedback_failed");
@@ -41,7 +41,7 @@ public class FirebaseTesterFeedbackPlugin extends GodotPlugin {
     private CaptureDetector detector;
     private String notificationNotice = "";
 
-    public FirebaseTesterFeedbackPlugin(Godot godot) {
+    public AndroidTesterFeedbackPlugin(Godot godot) {
         super(godot);
     }
 
@@ -49,7 +49,7 @@ public class FirebaseTesterFeedbackPlugin extends GodotPlugin {
     @NonNull
     @Override
     public String getPluginName() {
-        return "FirebaseTesterFeedbackLibrary";
+        return "AndroidTesterFeedbackLibrary";
     }
 
     @NonNull

@@ -2,9 +2,9 @@ plugins {
     id 'com.android.library'
 }
 
-// The Android library of addons/firebase_tester_feedback. Only tester builds include it.
+// The Android library of addons/android_tester_feedback. Only tester builds include it.
 android {
-    namespace 'io.godot.firebasetesterfeedback'
+    namespace 'io.github.youaoi.androidtesterfeedback'
     compileSdk 36
     defaultConfig { minSdk 24 }
     compileOptions {

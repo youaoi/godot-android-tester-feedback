@@ -1,13 +1,13 @@
-# Firebase Tester Feedback for Godot
+# Tester Feedback for Android
 
 A Godot 4.7 add-on: Android testers take a screenshot, draw on it and send it to you through Firebase App Distribution.
-How to use it in your game: [the add-on's README](addons/firebase_tester_feedback/README.md).
+How to use it in your game: [the add-on's README](addons/android_tester_feedback/README.md).
 
 ## This project
 
 | Path | Contents |
 | --- | --- |
-| `addons/firebase_tester_feedback` | The add-on. This folder is all a game needs. |
+| `addons/android_tester_feedback` | The add-on. This folder is all a game needs. |
 | `android_plugin` | Java source of the Android library in the add-on's `bin` folder. |
 | `demo` | A demo scene. On a computer it opens, but it cannot send feedback. |
 | `tests` | Checks that need no device. |

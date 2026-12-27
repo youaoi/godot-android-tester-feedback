@@ -1,9 +1,9 @@
 extends SceneTree
-## 独立アドオン addons/firebase_tester_feedback の検査（アプリの部品に依存しない。空のプロジェクトでも動く）
-## 実行: godot --headless --path . --script tests/firebase_tester_feedback_tests.gd
+## 独立アドオン addons/android_tester_feedback の検査（アプリの部品に依存しない。空のプロジェクトでも動く）
+## 実行: godot --headless --path . --script tests/android_tester_feedback_tests.gd
 
-const Feedback := preload("res://addons/firebase_tester_feedback/firebase_tester_feedback.gd")
-const Export := preload("res://addons/firebase_tester_feedback/export_plugin.gd")
+const Feedback := preload("res://addons/android_tester_feedback/android_tester_feedback.gd")
+const Export := preload("res://addons/android_tester_feedback/export_plugin.gd")
 var _fails := 0
 var _count := 0
 
@@ -37,7 +37,7 @@ func _initialize() -> void:
 func _run() -> void:
 	_test_export()
 	await _test_node()
-	print("firebase_tester_feedback_tests: %d 件・失敗 %d" % [_count, _fails])
+	print("android_tester_feedback_tests: %d 件・失敗 %d" % [_count, _fails])
 	quit(1 if _fails > 0 else 0)
 
 
@@ -60,7 +60,7 @@ func _test_export() -> void:
 	_ok(xml.contains(">1:12:android:ab<") and xml.contains(">k<") and xml.contains(">12<") and not xml.contains("other"), "パッケージに合う値だけを書く")
 	_ok(xml.contains("p&amp;1"), "XML の特殊文字を逃がす")
 	_ok(Export.values_xml(json, "a.b.d") == "" and Export.values_xml("", "a.b.c") == "" and Export.values_xml("[]", "a.b.c") == "", "合わない・空・形が違うときは空")
-	var gradle := "res://android_plugin/firebasetesterfeedback/build.gradle"
+	var gradle := "res://android_plugin/androidtesterfeedback/build.gradle"
 	if FileAccess.file_exists(gradle):
 		_ok(FileAccess.get_file_as_string(gradle).contains(Export.FIREBASE_SDK.get_slice(":", 2)), "SDK と API の版がそろう")
 
@@ -181,9 +181,9 @@ func _test_node() -> void:
 
 	# 実機では、同じ名前の Java 側の部品がクラスを隠し、.new() が失敗する（0.18.0 で起きた）
 	var classes := ProjectSettings.get_global_class_list().map(func(c: Dictionary) -> String: return c["class"])
-	_ok("FirebaseTesterFeedback" in classes and Feedback.SINGLETON not in classes, "Java 側の部品の名前が、クラス名と重ならない")
-	_ok(FileAccess.get_file_as_string("res://addons/firebase_tester_feedback/export_plugin.gd").contains("plugin.v2.%s\"" % Feedback.SINGLETON), "書き出しの宣言と名前がそろう")
-	var java := "res://android_plugin/firebasetesterfeedback/src/main/java/io/godot/firebasetesterfeedback/FirebaseTesterFeedbackPlugin.java"
+	_ok("AndroidTesterFeedback" in classes and Feedback.SINGLETON not in classes, "Java 側の部品の名前が、クラス名と重ならない")
+	_ok(FileAccess.get_file_as_string("res://addons/android_tester_feedback/export_plugin.gd").contains("plugin.v2.%s\"" % Feedback.SINGLETON), "書き出しの宣言と名前がそろう")
+	var java := "res://android_plugin/androidtesterfeedback/src/main/java/io/github/youaoi/androidtesterfeedback/AndroidTesterFeedbackPlugin.java"
 	if FileAccess.file_exists(java):
 		_ok(FileAccess.get_file_as_string(java).contains("return \"%s\";" % Feedback.SINGLETON), "Java の getPluginName と名前がそろう")
 

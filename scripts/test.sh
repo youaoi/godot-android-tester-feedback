@@ -4,4 +4,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 "$GODOT" --headless --path . --import > /dev/null
-"$GODOT" --headless --path . --script tests/firebase_tester_feedback_tests.gd
+"$GODOT" --headless --path . --script tests/android_tester_feedback_tests.gd

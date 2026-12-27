@@ -3,22 +3,22 @@ extends EditorExportPlugin
 ## Adds the Android library and the Firebase SDK to tester builds only.
 ##
 ## Nothing is added unless the export preset turns it on, or the environment variable
-## FIREBASE_TESTER_FEEDBACK is "1". The variable wins over the preset (any other value, even an empty one, turns it off).
+## ANDROID_TESTER_FEEDBACK is "1". The variable wins over the preset (any other value, even an empty one, turns it off).
 ## The full App Distribution SDK contains self-update code, so never ship it to Google Play.
 
-const OPTION_ENABLED := "firebase_tester_feedback/enabled"
-const OPTION_CONFIG := "firebase_tester_feedback/google_services_json"
-const ENV_ENABLED := "FIREBASE_TESTER_FEEDBACK"
-const ENV_CONFIG := "FIREBASE_TESTER_FEEDBACK_GOOGLE_SERVICES_JSON"
-const AAR := "res://addons/firebase_tester_feedback/bin/FirebaseTesterFeedback.%s.aar"
-const PLUGIN_CLASS := "io.godot.firebasetesterfeedback.FirebaseTesterFeedbackPlugin"
+const OPTION_ENABLED := "android_tester_feedback/enabled"
+const OPTION_CONFIG := "android_tester_feedback/google_services_json"
+const ENV_ENABLED := "ANDROID_TESTER_FEEDBACK"
+const ENV_CONFIG := "ANDROID_TESTER_FEEDBACK_GOOGLE_SERVICES_JSON"
+const AAR := "res://addons/android_tester_feedback/bin/AndroidTesterFeedback.%s.aar"
+const PLUGIN_CLASS := "io.github.youaoi.androidtesterfeedback.AndroidTesterFeedbackPlugin"
 ## Keep in step with the -api version in the Android library's build.gradle.
 const FIREBASE_SDK := "com.google.firebase:firebase-appdistribution:16.0.0-beta21"
-const VALUES_FILE := "res://android/build/res/values/firebase_tester_feedback.xml"
+const VALUES_FILE := "res://android/build/res/values/android_tester_feedback.xml"
 
 
 func _get_name() -> String:
-	return "FirebaseTesterFeedback"
+	return "AndroidTesterFeedback"
 
 
 func _supports_platform(platform: EditorExportPlatform) -> bool:
@@ -57,7 +57,7 @@ func _export_begin(features: PackedStringArray, is_debug: bool, _path: String, _
 		return
 	var aar := AAR % ("debug" if is_debug else "release")
 	if not FileAccess.file_exists(aar):
-		push_error("Firebase Tester Feedback: %s is missing." % aar)
+		push_error("Tester Feedback for Android: %s is missing." % aar)
 	var path := OS.get_environment(ENV_CONFIG)
 	if path.is_empty():
 		path = str(get_option(OPTION_CONFIG))
@@ -66,15 +66,15 @@ func _export_begin(features: PackedStringArray, is_debug: bool, _path: String, _
 	var package := str(get_option("package/unique_name"))
 	var xml := values_xml(FileAccess.get_file_as_string(path), package)
 	if xml.is_empty():
-		push_error("Firebase Tester Feedback: no Android client for package '%s' in google-services.json." % package)
+		push_error("Tester Feedback for Android: no Android client for package '%s' in google-services.json." % package)
 		return
 	if not DirAccess.dir_exists_absolute("res://android/build"):
-		push_error("Firebase Tester Feedback: install the Android build template first.")
+		push_error("Tester Feedback for Android: install the Android build template first.")
 		return
 	DirAccess.make_dir_recursive_absolute(VALUES_FILE.get_base_dir())
 	var file := FileAccess.open(VALUES_FILE, FileAccess.WRITE)
 	if file == null or not file.store_string(xml):
-		push_error("Firebase Tester Feedback: could not write %s." % VALUES_FILE)
+		push_error("Tester Feedback for Android: could not write %s." % VALUES_FILE)
 
 
 ## Runs after the Gradle build. The values do not stay in the project.
@@ -84,7 +84,7 @@ func _export_end() -> void:
 
 static func _remove_values() -> void:
 	if FileAccess.file_exists(VALUES_FILE) and DirAccess.remove_absolute(VALUES_FILE) != OK:
-		push_error("Firebase Tester Feedback: could not remove %s. Delete it before a store build." % VALUES_FILE)
+		push_error("Tester Feedback for Android: could not remove %s. Delete it before a store build." % VALUES_FILE)
 
 
 ## The Android string resources Firebase reads at startup, or "" when the package is not in the file.
@@ -128,7 +128,7 @@ func _get_android_dependencies(_platform: EditorExportPlatform, _debug: bool) ->
 func _get_android_manifest_application_element_contents(_platform: EditorExportPlatform, _debug: bool) -> String:
 	if not _is_enabled():
 		return ""
-	return '<meta-data android:name="org.godotengine.plugin.v2.FirebaseTesterFeedbackLibrary" android:value="%s" />' % PLUGIN_CLASS
+	return '<meta-data android:name="org.godotengine.plugin.v2.AndroidTesterFeedbackLibrary" android:value="%s" />' % PLUGIN_CLASS
 
 
 func _get_android_manifest_element_contents(_platform: EditorExportPlatform, _debug: bool) -> String:

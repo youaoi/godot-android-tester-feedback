@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 
-config/name="Firebase Tester Feedback"
+config/name="Tester Feedback for Android"
 run/main_scene="res://demo/main.tscn"
 config/features=PackedStringArray("4.7")
 
@@ -18,7 +18,7 @@ window/handheld/orientation=4
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/firebase_tester_feedback/plugin.cfg")
+enabled=PackedStringArray("res://addons/android_tester_feedback/plugin.cfg")
 
 [rendering]
 

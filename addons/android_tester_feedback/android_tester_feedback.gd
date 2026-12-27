@@ -1,4 +1,4 @@
-class_name FirebaseTesterFeedback
+class_name AndroidTesterFeedback
 extends Node
 ## Lets a tester draw on a screenshot and send it with Firebase App Distribution (Android).
 ##
@@ -19,8 +19,8 @@ signal notification_result(result: String)
 
 const Annotator := preload("annotator.gd")
 ## The name of the Java plugin. It must differ from every class_name: a singleton with the same
-## name hides the class on the device, and FirebaseTesterFeedback.new() fails there.
-const SINGLETON := "FirebaseTesterFeedbackLibrary"
+## name hides the class on the device, and AndroidTesterFeedback.new() fails there.
+const SINGLETON := "AndroidTesterFeedbackLibrary"
 const STATUS_READY := "ready"
 ## Not running on Android.
 const STATUS_UNSUPPORTED := "unsupported_platform"
@@ -28,7 +28,7 @@ const STATUS_UNSUPPORTED := "unsupported_platform"
 const STATUS_MISSING := "plugin_missing"
 ## The Firebase values are not in this build.
 const STATUS_NOT_CONFIGURED := "firebase_not_configured"
-const IMAGE_DIR := "user://firebase_tester_feedback"
+const IMAGE_DIR := "user://android_tester_feedback"
 ## The longest side of the image that is sent.
 const MAX_IMAGE_SIDE := 1920
 
