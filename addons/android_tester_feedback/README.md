@@ -7,7 +7,7 @@ Let Android testers take a screenshot, draw on it, and send it to you through
 
 This is an unofficial add-on. It is not made or endorsed by Google or the Godot Foundation.
 
-**Status: 0.1.0, not yet verified on a real device.** The Firebase SDK it uses is a beta.
+**Status: 0.1.0.** Sending a report was verified on one real device, a Pixel 10 with Android 17. The Firebase SDK it uses is a beta.
 
 ## How it works
 
