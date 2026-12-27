@@ -1,0 +1,4 @@
+plugins {
+    // Keep in step with androidGradlePlugin in Godot's Android build template (config.gradle).
+    id 'com.android.library' version '8.6.1' apply false
+}

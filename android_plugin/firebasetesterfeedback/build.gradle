@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.library'
+}
+
+// The Android library of addons/firebase_tester_feedback. Only tester builds include it.
+android {
+    namespace 'io.godot.firebasetesterfeedback'
+    compileSdk 36
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly files(project.findProperty('godotLib') ?: 'libs/godot-lib.aar')
+    compileOnly 'androidx.core:core:1.13.1'
+    // Compile against the API only. The export plugin adds the full SDK (keep the versions in step).
+    compileOnly 'com.google.firebase:firebase-appdistribution-api:16.0.0-beta21'
+}
