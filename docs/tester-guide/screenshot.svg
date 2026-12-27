@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#23413f"/>
+<rect x="560" y="140" width="800" height="800" rx="44" fill="#17302f"/>
+<g><rect x="590" y="170" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="660" cy="240" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="740" y="170" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="784" y="214" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="890" y="170" width="140" height="140" rx="24" fill="#d9654b"/><path d="M960 208l34 58h-68z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1040" y="170" width="140" height="140" rx="24" fill="#5b7db1"/><path d="M1110 204l36 36-36 36-36-36z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1190" y="170" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="1234" y="214" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="590" y="320" width="140" height="140" rx="24" fill="#d9654b"/><path d="M660 358l34 58h-68z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="740" y="320" width="140" height="140" rx="24" fill="#5b7db1"/><path d="M810 354l36 36-36 36-36-36z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="890" y="320" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="960" cy="390" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1040" y="320" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="1084" y="364" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1190" y="320" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="1260" cy="390" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="590" y="470" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="634" y="514" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="740" y="470" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="810" cy="540" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="890" y="470" width="140" height="140" rx="24" fill="#5b7db1"/><path d="M960 504l36 36-36 36-36-36z" fill="#fff" fill-opacity=".85"/></g>
+<g transform="rotate(14 1110 540) translate(22 -12)"><rect x="1040" y="470" width="140" height="140" rx="24" fill="#d9654b"/><path d="M1110 508l34 58h-68z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1190" y="470" width="140" height="140" rx="24" fill="#5b7db1"/><path d="M1260 504l36 36-36 36-36-36z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="590" y="620" width="140" height="140" rx="24" fill="#5b7db1"/><path d="M660 654l36 36-36 36-36-36z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="740" y="620" width="140" height="140" rx="24" fill="#d9654b"/><path d="M810 658l34 58h-68z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="890" y="620" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="934" y="664" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1040" y="620" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="1110" cy="690" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1190" y="620" width="140" height="140" rx="24" fill="#d9654b"/><path d="M1260 658l34 58h-68z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="590" y="770" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="660" cy="840" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="740" y="770" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="784" y="814" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="890" y="770" width="140" height="140" rx="24" fill="#5b7db1"/><path d="M960 804l36 36-36 36-36-36z" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1040" y="770" width="140" height="140" rx="24" fill="#4f9d8f"/><rect x="1084" y="814" width="52" height="52" rx="8" fill="#fff" fill-opacity=".85"/></g>
+<g><rect x="1190" y="770" width="140" height="140" rx="24" fill="#e9b44c"/><circle cx="1260" cy="840" r="30" fill="#fff" fill-opacity=".85"/></g>
+<g fill="#fff" fill-opacity=".9"><rect x="90" y="80" width="26" height="74" rx="8"/><rect x="138" y="80" width="26" height="74" rx="8"/></g>
+<g font-family="system-ui,sans-serif" font-weight="700" fill="#fff"><text x="90" y="300" font-size="44" fill-opacity=".7">SCORE</text><text x="90" y="390" font-size="92">1280</text><text x="1500" y="300" font-size="44" fill-opacity=".7">MOVES</text><text x="1500" y="390" font-size="92">12</text></g></svg>

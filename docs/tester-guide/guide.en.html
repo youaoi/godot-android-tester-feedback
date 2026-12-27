@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How to send feedback</title>
+<link rel="stylesheet" href="guide.css">
+<script>
+// What the page shows. Change these for your game.
+const SETTINGS = {
+	subtitle: "Your Game for Android, test build",  // The line below the title
+	screenshot: "screenshot.svg",  // A picture in this folder. Landscape or portrait.
+	circle: { x: 59, y: 49.5, width: 15, height: 26 },  // The red circle: its center and size, in percent of the screenshot
+	comment: "One tile is out of place",  // The example comment
+	openButton: "Send feedback",  // The button in your game that calls open()
+	// The same texts and colors as on your AndroidTesterFeedback node
+	labels: { title: "Circle the problem", undo: "Undo", clear: "Clear", cancel: "Cancel", next: "Next" },
+	accent: "#0f766e",
+	pen: "#e02020",
+};
+</script>
+<body>
+<header><h1>How to send feedback</h1><p class="lead" data-text="subtitle"></p></header>
+
+<section>
+	<div class="n">1</div><h2>Take a screenshot</h2>
+	<div><p>When you see a problem, press both buttons at once.</p><div class="keys"><span class="key">Power</span>+<span class="key">Volume down</span></div></div>
+</section>
+
+<section id="circle">
+	<div class="n">2</div><h2>Circle the problem</h2>
+	<p>Draw with your finger, then press <b data-text="labels.next"></b>.</p>
+	<div class="fig draw">
+		<div class="title" data-text="labels.title"></div><div class="shot"></div>
+		<div class="button line undo" data-text="labels.undo"></div><div class="button line clear" data-text="labels.clear"></div>
+		<div class="button cancel" data-text="labels.cancel"></div><div class="button next" data-text="labels.next"></div>
+		<div class="ring"></div>
+	</div>
+</section>
+
+<section>
+	<div class="n">3</div><h2>Sign in with Google</h2>
+	<p>Only if a sign-in screen appears. Use <b>the account that was invited to the test</b>.</p>
+</section>
+
+<section class="side">
+	<div class="n">4</div><h2>Write a comment and send it</h2>
+	<p>A few words are enough. The <b>paper plane</b> at the top right sends it.</p>
+	<div class="fig form">
+		<div class="status"><span>12:00</span><span>100%</span></div>
+		<div class="bar">
+			<svg width="40" height="40" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+			<span>Send feedback</span>
+			<svg width="44" height="44" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+		</div>
+		<div class="comment" data-text="comment"></div>
+		<div class="card">
+			<div class="check"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M6 12l4 4 8-8" stroke="#fff" stroke-width="2.6" fill="none"/></svg>Screenshot</div>
+			<div class="shot"></div>
+		</div>
+		<div class="ring" style="right: 8px; top: 44px; width: 82px; height: 82px; border-radius: 50%"></div>
+	</div>
+</section>
+
+<div class="help"><h3>If something goes wrong</h3><dl>
+	<dt>The drawing screen does not open</dt><dd>Press “<span data-text="openButton"></span>” in the game. On Android 13 or earlier, always use this button.</dd>
+	<dt>You drew in the wrong place</dt><dd>Press “<span data-text="labels.undo"></span>” or “<span data-text="labels.clear"></span>”, then draw again.</dd>
+	<dt>You cannot send it</dt><dd>Install the game from the test invitation, and sign in with the invited account.</dd>
+</dl></div>
+<p class="foot">Your comment, the picture and your tester account are sent to the developer.</p>
+<script src="guide.js"></script>
+</body>
+</html>

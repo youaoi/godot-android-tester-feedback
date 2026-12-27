@@ -13,8 +13,14 @@ Godot 4.7 用のアドオンです。Android のテスターがスクリーン�
 | --- | --- |
 | `addons/android_tester_feedback` | アドオン本体。ゲームに必要なのはこのフォルダだけです。 |
 | `android_plugin` | アドオンの `bin` フォルダに入っている Android ライブラリの Java ソース。 |
+| [`docs/tester-guide`](docs/tester-guide/README.ja.md) | フィードバックの送り方をテスターに伝える画像のテンプレート。 |
 | `demo` | デモのシーン。パソコンでも開けますが、フィードバックは送れません。 |
 | `tests` | 端末がなくても実行できるテスト。 |
+
+## テスターに使い方を伝える
+
+[テスター向け案内のテンプレート](docs/tester-guide/README.ja.md)で、自分のゲームのスクリーンショットを入れた 1 枚の画像を作れます。
+英語版と日本語版があり、AI に作ってもらうためのプロンプトも付いています。
 
 ## Android でデモを試す
 

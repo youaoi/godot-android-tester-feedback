@@ -13,8 +13,14 @@ How to use it in your game: [the add-on's README](addons/android_tester_feedback
 | --- | --- |
 | `addons/android_tester_feedback` | The add-on. This folder is all a game needs. |
 | `android_plugin` | Java source of the Android library in the add-on's `bin` folder. |
+| [`docs/tester-guide`](docs/tester-guide/README.md) | A picture template that shows testers how to send feedback. |
 | `demo` | A demo scene. On a computer it opens, but it cannot send feedback. |
 | `tests` | Checks that need no device. |
+
+## Tell your testers how to use it
+
+The [tester guide template](docs/tester-guide/README.md) makes a one-page picture with a screenshot of your game.
+It comes in English and Japanese, with a prompt for AI coding agents.
 
 ## Try the demo on Android
 
