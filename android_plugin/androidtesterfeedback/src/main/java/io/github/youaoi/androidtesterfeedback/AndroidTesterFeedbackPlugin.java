@@ -2,17 +2,27 @@ package io.github.youaoi.androidtesterfeedback;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Application;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.google.firebase.appdistribution.FirebaseAppDistribution;
 import com.google.firebase.appdistribution.InterruptionLevel;
@@ -164,6 +174,17 @@ public class AndroidTesterFeedbackPlugin extends GodotPlugin {
         emitSignal(NOTIFICATION_RESULT.getName(), result);
     }
 
+    @Nullable
+    @Override
+    public View onMainCreate(Activity activity) {
+        if (activity != null
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+                && activity.getApplicationInfo().targetSdkVersion >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            FormInsets.register(activity.getApplication());
+        }
+        return super.onMainCreate(activity);
+    }
+
     @Override
     public void onMainResume() {
         resumed = true;
@@ -211,5 +232,67 @@ public class AndroidTesterFeedbackPlugin extends GodotPlugin {
         void stop() {
             activity.unregisterScreenCaptureCallback(callback);
         }
+    }
+
+    /**
+     * Keeps Firebase's form clear of the system bars, the cutout and the keyboard. Android 15 or later draws
+     * apps that target it edge to edge, but the SDK (16.0.0-beta21) does not handle that: its send button lies
+     * under the status bar and cannot be pressed. Without that activity in the app, this does nothing.
+     */
+    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    private static final class FormInsets implements Application.ActivityLifecycleCallbacks {
+        private static final String FORM = "com.google.firebase.appdistribution.impl.FeedbackActivity";
+        private static boolean registered = false;
+
+        /** Once per process. It stays, because the form can be recreated after Godot's activity is gone. */
+        static void register(Application application) {
+            if (!registered) {
+                registered = true;
+                application.registerActivityLifecycleCallbacks(new FormInsets());
+            }
+        }
+
+        /** Runs after onCreate, when AppCompat has put its own content view in place. */
+        @Override
+        public void onActivityPostCreated(@NonNull Activity activity, @Nullable Bundle state) {
+            View content = activity.findViewById(android.R.id.content);
+            if (!FORM.equals(activity.getClass().getName()) || content == null) {
+                return;
+            }
+            activity.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            // The form is always light, so the clock and the icons have to be dark.
+            WindowInsetsControllerCompat bars =
+                    WindowCompat.getInsetsController(activity.getWindow(), activity.getWindow().getDecorView());
+            bars.setAppearanceLightStatusBars(true);
+            bars.setAppearanceLightNavigationBars(true);
+            ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
+                Insets space = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                        | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+                view.setPadding(space.left, space.top, space.right, space.bottom);
+                return WindowInsetsCompat.CONSUMED; // No second padding when a later SDK handles them itself.
+            });
+            ViewCompat.requestApplyInsets(content);
+        }
+
+        @Override
+        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
+
+        @Override
+        public void onActivityStarted(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivityResumed(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivityPaused(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivityStopped(@NonNull Activity activity) {}
+
+        @Override
+        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
+
+        @Override
+        public void onActivityDestroyed(@NonNull Activity activity) {}
     }
 }
