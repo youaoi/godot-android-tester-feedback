@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.aar binary
 *.png binary
+# Downloaded archives hold only the add-on.
+/* export-ignore
+/addons -export-ignore
