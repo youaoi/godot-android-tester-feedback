@@ -66,7 +66,7 @@ image.onload = () => {
 	drawingScreen(image);
 	const box = $(".card .shot");
 	shot(box, image, box.clientWidth);
-	const bottom = $(".foot").getBoundingClientRect().bottom;
+	const bottom = $(".foot").getBoundingClientRect().bottom - document.body.getBoundingClientRect().top;
 	if (bottom > 2340 - 40) problem("The text is " + Math.ceil(bottom - 2300) + " px too long. Shorten it.");
 };
 image.src = SETTINGS.screenshot;

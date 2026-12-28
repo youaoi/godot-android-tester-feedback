@@ -16,10 +16,14 @@ if [ -z "${CHROME:-}" ]; then
 	done
 fi
 [ -n "${CHROME:-}" ] || { echo "No browser found. Set CHROME to Chrome, Edge or Chromium." >&2; exit 1; }
-profile="$(mktemp -d)"
-trap 'rm -rf "$profile"' EXIT
-rm -f "$picture"
-"$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir="$profile" \
-	--window-size=1080,2340 --virtual-time-budget=3000 --screenshot="$picture" "file://${page// /%20}" 2> /dev/null
-[ -f "$picture" ] || { echo "The browser did not make a picture." >&2; exit 1; }
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+address="${page//%/%25}"
+address="${address//#/%23}"
+address="${address//\?/%3F}"
+address="${address// /%20}"
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir="$work/profile" \
+	--window-size=1080,2340 --virtual-time-budget=3000 --screenshot="$work/picture.png" "file://$address" 2> "$work/log" || true
+[ -s "$work/picture.png" ] || { cat "$work/log" >&2; echo "The browser did not make a picture." >&2; exit 1; }
+mv "$work/picture.png" "$picture"
 echo "$picture"

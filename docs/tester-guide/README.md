@@ -11,7 +11,7 @@ It is 1080 x 2340 pixels, so it fills one phone screen.
 
 - Copy this folder. Work in the copy, and keep the `.gdignore` file if the copy is inside a Godot project.
 - Take a screenshot of your game, landscape or portrait. Use one without names, email addresses, messages or other personal data.
-- Note the button texts that you set on the `AndroidTesterFeedback` node, and the name of the button in your game that calls `open()`.
+- Note the texts that you set on the `AndroidTesterFeedback` node, and the name of the button in your game that calls `open()`.
 
 ## Make it with an AI coding agent
 
@@ -25,7 +25,7 @@ Screenshot: (file name in that folder)
 Game name: (name)
 Example problem: (what to circle, and a short comment about it)
 Button in the game that opens the feedback screen: (its text)
-Button texts of the drawing screen: Circle the problem / Undo / Clear / Cancel / Next
+Texts of the drawing screen: Circle the problem / Undo / Clear / Cancel / Next
 Language: English
 
 1. Read README.md, guide.en.html and guide.js in the folder.
@@ -36,7 +36,7 @@ Language: English
 4. Run ./render.sh en (or your language code). If that is not possible, use a Chromium-based browser in headless mode
    with a window of 1080 x 2340.
 5. Open the PNG and check it: the circle is in the right place, no text is cut off, there is no red bar at the top,
-   and the button texts are the ones above. Correct it and render again until all of this is true.
+   and the texts of the drawing screen are the ones above. Correct it and render again until all of this is true.
 6. Do not redraw the picture with an image generator. Do not upload the screenshot anywhere.
 7. Tell me the path of the PNG.
 ```
