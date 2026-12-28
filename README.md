@@ -5,7 +5,8 @@
 English | [日本語](README.ja.md)
 
 A Godot 4.7 add-on: Android testers take a screenshot, draw on it and send it to you through Firebase App Distribution.
-How to use it in your game: [the add-on's README](addons/android_tester_feedback/README.md).
+How to put it in your game: [the installation manual](addons/android_tester_feedback/INSTALL.md).
+What it does and its API: [the add-on's README](addons/android_tester_feedback/README.md).
 
 ## This project
 

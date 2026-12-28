@@ -5,7 +5,7 @@
 [English](README.md) | 日本語
 
 Godot 4.7 用のアドオンです。Android のテスターがスクリーンショットに描き込み、Firebase App Distribution を通して開発者に送れます。
-ゲームへの組み込み方は、[アドオンの README](addons/android_tester_feedback/README.ja.md) をご覧ください。
+ゲームへの組み込み方は[インストールマニュアル](addons/android_tester_feedback/INSTALL.ja.md)、機能と API は[アドオンの README](addons/android_tester_feedback/README.ja.md) をご覧ください。
 
 ## このリポジトリの内容
 

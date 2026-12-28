@@ -26,8 +26,10 @@ This is an unofficial add-on. It is not made or endorsed by Google or the Godot 
 
 ## Set up
 
+This is the short version. The [installation manual](INSTALL.md) has every step, from the Firebase project to the first report, and a troubleshooting table.
+
 1. Copy `addons/android_tester_feedback` to your project and enable the plugin.
-2. In the Android export preset for testers, turn on `android_tester_feedback/enabled` and select your `google-services.json`. Do not commit that file to a public repository.
+2. In the Android export preset for testers, turn on `android_tester_feedback/enabled` and select your `google-services.json`. Keep that file outside the project folder: Godot packs a `.json` file inside it into every build. Do not commit it to a public repository.
 3. Add an `AndroidTesterFeedback` node to a scene that stays loaded.
 4. Add a button for devices that cannot detect screenshots:
 
@@ -47,6 +49,7 @@ In scripts and CI, the environment variables `ANDROID_TESTER_FEEDBACK` (`1` is o
 **Keep the option off for store builds.** The SDK contains self-update code, which Google Play does not allow.
 The add-on removes the SDK's install and storage permissions, unless your export preset asks for them.
 When the option is off, the add-on puts no library, permission or Firebase value in the build.
+The [manual](INSTALL.md#8-check-every-store-build) shows how to check a store build.
 The values from `google-services.json` are written to `android/build` during the export and removed after it.
 An export cannot be stopped by an add-on: check the log for errors, and check `status()` in the build.
 Leave the file option empty if your project already provides the Firebase string resources.
