@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This page is public. Remove API keys, google-services.json contents, and testers' images,
+        comments and addresses. Report security problems privately, as SECURITY.md explains.
+  - type: input
+    attributes:
+      label: Versions
+      description: Add-on, Godot, Android and device
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Steps, what you expected and what you saw
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: status() and log
+      render: text

@@ -77,6 +77,10 @@ Android does not give the screenshot to the app, so the add-on captures the game
 A report contains the image, the comment and the tester's account. Say so in `form_notice`.
 The last image stays in the app's private storage until the next report or the next start of the game.
 
+Firebase stores tester names, email addresses, device and installation IDs, and the feedback itself until
+you ask for deletion. See [Privacy and Security in Firebase](https://firebase.google.com/support/privacy).
+Tell your testers, and do not put their screenshots or comments in a public place such as a GitHub issue.
+
 ## License
 
 MIT. See `LICENSE.md`. The Firebase SDK is downloaded by Gradle and has its own license.

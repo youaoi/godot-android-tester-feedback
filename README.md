@@ -40,5 +40,8 @@ GODOT=/path/to/godot scripts/test.sh
 JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/sdk scripts/build_library.sh   # after a change in android_plugin
 ```
 
+[Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
+[What a report contains](addons/android_tester_feedback/README.md#privacy)
+
 MIT license. This is an unofficial add-on, not made or endorsed by Google or the Godot Foundation.
 Android and Firebase are trademarks of Google LLC.

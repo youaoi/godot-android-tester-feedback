@@ -39,5 +39,8 @@ GODOT=/path/to/godot scripts/test.sh
 JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/sdk scripts/build_library.sh   # android_plugin を変更したとき
 ```
 
+[変更履歴](CHANGELOG.md) · [協力の方法](CONTRIBUTING.md) · [セキュリティ](SECURITY.md) ·
+[フィードバックに含まれる情報](addons/android_tester_feedback/README.ja.md#プライバシー)（前の 3 つは英語です）
+
 MIT ライセンスです。非公式のアドオンであり、Google や Godot Foundation が作成・推奨するものではありません。
 Android と Firebase は Google LLC の商標です。
