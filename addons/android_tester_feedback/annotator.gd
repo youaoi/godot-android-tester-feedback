@@ -245,8 +245,10 @@ func _finish() -> void:
 	var tree := get_tree()
 	await tree.process_frame
 	await tree.process_frame
+	# Cancel may come in the same frame, just before this line runs. Then nothing must be sent or read back.
+	if not is_inside_tree() or is_queued_for_deletion():
+		viewport.queue_free()
+		return
 	var result := viewport.get_texture().get_image()
 	viewport.queue_free()
-	# Cancel may come in the same frame, just before this line runs. Then nothing must be sent.
-	if is_inside_tree() and not is_queued_for_deletion():
-		submitted.emit(result)
+	submitted.emit(result)
