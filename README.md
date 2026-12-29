@@ -4,9 +4,21 @@
 
 English | [日本語](README.ja.md)
 
+[![Test](https://github.com/youaoi/godot-android-tester-feedback/actions/workflows/test.yml/badge.svg)](https://github.com/youaoi/godot-android-tester-feedback/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/youaoi/godot-android-tester-feedback)](https://github.com/youaoi/godot-android-tester-feedback/releases/latest)
+![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.md)
+
 A Godot 4.7 add-on: Android testers take a screenshot, draw on it and send it to you through Firebase App Distribution.
 How to put it in your game: [the installation manual](addons/android_tester_feedback/INSTALL.md).
 What it does and its API: [the add-on's README](addons/android_tester_feedback/README.md).
+
+## Get it
+
+- [Godot Asset Store](https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/)
+- [GitHub releases](https://github.com/youaoi/godot-android-tester-feedback/releases/latest): the `tester-feedback-for-android-*.zip` file and its SHA-256
+
+Both hold the folder `addons/android_tester_feedback`. Extract it into your project's folder.
 
 ## This project
 

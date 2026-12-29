@@ -45,7 +45,7 @@
 
 ## 3. アドオンを入れる
 
-1. `addons/android_tester_feedback` フォルダを、プロジェクトの `addons` にコピーします。`bin` フォルダには Android のライブラリが入っているので、必ず残してください。
+1. [Godot Asset Store](https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/) か [GitHub のリリース](https://github.com/youaoi/godot-android-tester-feedback/releases/latest)からアドオンをダウンロードし、自分のプロジェクトに `addons/android_tester_feedback` フォルダができるように展開します。`bin` フォルダには Android のライブラリが入っているので、必ず残してください。
 2. Project > Project Settings > Plugins で「Tester Feedback for Android」を有効にします。エクスポートの設定項目は、有効にした後に現れます。
 3. プロジェクト設定の `input_devices/pointing/emulate_mouse_from_touch` はオンのままにします（初期値はオン）。描き込み画面で使います。
 

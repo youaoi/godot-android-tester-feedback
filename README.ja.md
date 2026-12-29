@@ -4,8 +4,20 @@
 
 [English](README.md) | 日本語
 
+[![Test](https://github.com/youaoi/godot-android-tester-feedback/actions/workflows/test.yml/badge.svg)](https://github.com/youaoi/godot-android-tester-feedback/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/youaoi/godot-android-tester-feedback)](https://github.com/youaoi/godot-android-tester-feedback/releases/latest)
+![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.md)
+
 Godot 4.7 用のアドオンです。Android のテスターがスクリーンショットに描き込み、Firebase App Distribution を通して開発者に送れます。
 ゲームへの組み込み方は[インストールマニュアル](addons/android_tester_feedback/INSTALL.ja.md)、機能と API は[アドオンの README](addons/android_tester_feedback/README.ja.md) をご覧ください。
+
+## 入手する
+
+- [Godot Asset Store](https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/)
+- [GitHub のリリース](https://github.com/youaoi/godot-android-tester-feedback/releases/latest): `tester-feedback-for-android-*.zip` と SHA-256
+
+どちらも中身は `addons/android_tester_feedback` フォルダです。自分のプロジェクトのフォルダに展開してください。
 
 ## このリポジトリの内容
 

@@ -47,7 +47,9 @@ The first build needs an internet connection: Gradle downloads the Firebase SDK.
 
 ## 3. Install the add-on
 
-1. Copy the folder `addons/android_tester_feedback` to `addons` in your project. Keep the `bin` folder: it holds the Android library.
+1. Download the add-on from the [Godot Asset Store](https://store.godotengine.org/asset/youaoi/tester-feedback-for-android/) or the
+   [GitHub releases](https://github.com/youaoi/godot-android-tester-feedback/releases/latest), and extract it so that your project has
+   the folder `addons/android_tester_feedback`. Keep the `bin` folder: it holds the Android library.
 2. Turn on "Tester Feedback for Android" in Project > Project Settings > Plugins. The export options appear only after this.
 3. Leave the project setting `input_devices/pointing/emulate_mouse_from_touch` on (the default). The drawing screen needs it.
 
