@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          grep -qxF "version=\"$version\"" addons/android_tester_feedback/plugin.cfg ||
+            { echo "::error::plugin.cfg does not say version $version"; exit 1; }
+          awk -v v="$version" '/^## /{on=($2==v); next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "::error::CHANGELOG.md has no section for $version"; exit 1; }
+          zip="tester-feedback-for-android-$version.zip"
+          git archive --format=zip -o "$zip" HEAD
+          sha256sum "$zip" > "$zip.sha256"
+          gh release create "$TAG" "$zip" "$zip.sha256" --draft --verify-tag \
+            --title "$version" --notes-file notes.md
